@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HelpTech Antunes | Assistência Tecnológica</title>
+
+<style>
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',system-ui,sans-serif;
+}
+
+/* BODY */
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#eaf6ff;
+  overflow:hidden;
+  background:
+    radial-gradient(900px 600px at 20% 10%, rgba(0,234,255,.14), transparent 55%),
+    radial-gradient(circle at top,#0a2a43,#020b14 70%);
+}
+
+/* GRID FUTURISTA (NÃO BLOQUEIA CLIQUE) */
+.bg{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(rgba(0,255,255,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,255,255,.05) 1px,transparent 1px);
+  background-size:44px 44px;
+  opacity:.6;
+  animation:moveGrid 32s linear infinite;
+}
+@keyframes moveGrid{
+  from{background-position:0 0,0 0}
+  to{background-position:420px 420px,420px 420px}
+}
+
+/* CARD */
+.card{
+  width:390px;
+  max-width:94%;
+  padding:34px 26px 30px;
+  border-radius:32px;
+  background:linear-gradient(180deg,rgba(11,40,64,.85),rgba(3,14,23,.95));
+  position:relative;
+  overflow:hidden;
+  z-index:2;
+  box-shadow:
+    0 0 0 1px rgba(0,255,255,.18),
+    0 28px 70px rgba(0,0,0,.82);
+}
+
+/* BORDA NEON (SEM BLOQUEAR CLIQUE) */
+.card::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:34px;
+  background:conic-gradient(from 180deg,transparent,rgba(0,234,255,.45),transparent);
+  filter:blur(6px);
+  opacity:.25;
+  animation:spin 8s linear infinite;
+  pointer-events:none;
+}
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+
+/* EDIT */
+.edit{
+  position:absolute;
+  top:18px;
+  right:18px;
+  padding:7px 14px;
+  font-size:12px;
+  border-radius:999px;
+  background:rgba(0,234,255,.12);
+  border:1px solid rgba(0,234,255,.35);
+  color:#a7f6ff;
+  cursor:pointer;
+  z-index:5;
+}
+
+/* LOGO */
+.logo{
+  width:122px;
+  height:122px;
+  margin:0 auto 18px;
+  border-radius:28px;
+  background:rgba(0,0,0,.28);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 0 40px rgba(0,234,255,.35);
+}
+.logo img{
+  width:90%;
+  filter:drop-shadow(0 0 18px rgba(0,234,255,.75));
+}
+
+/* TITULOS */
+h1{
+  text-align:center;
+  font-size:22px;
+  letter-spacing:2.4px;
+  color:#00eaff;
+}
+.subtitle{
+  text-align:center;
+  font-size:13px;
+  opacity:.86;
+  margin:8px 0 26px;
+}
+
+/* SERVIÇOS */
+.services{
+  padding:18px;
+  border-radius:22px;
+  border:1px solid rgba(0,234,255,.18);
+  margin-bottom:22px;
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+}
+.services h2{
+  text-align:center;
+  font-size:14px;
+  color:#b9fbff;
+  margin-bottom:14px;
+}
+.services-list{
+  list-style:none;
+  display:grid;
+  gap:8px;
+  font-size:13px;
+}
+
+/* WHATSAPP */
+.whats{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  padding:16px;
+  border-radius:999px;
+  background:linear-gradient(135deg,#25d366,#18a84c);
+  color:#002110;
+  font-weight:700;
+  text-decoration:none;
+  box-shadow:0 0 35px rgba(37,211,102,.45);
+  margin-bottom:24px;
+  position:relative;
+  z-index:5;
+}
+.whats img{width:22px}
+
+/* ACTIONS */
+.actions{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-bottom:26px;
+  z-index:5;
+  position:relative;
+}
+.action{
+  height:60px;
+  border-radius:18px;
+  background:rgba(255,255,255,.06);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+.action img{width:24px}
+.action.insta:hover{
+  background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af,#515bd4);
+}
+
+/* FOOTER */
+.footer{
+  font-size:10px;
+  text-align:center;
+  opacity:.75;
+  line-height:1.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="card">
+  <button class="edit" onclick="alert('Modo edição em breve')">Editar</button>
+
+  <div class="logo">
+    <img src="antunes.png" alt="HelpTech Antunes">
+  </div>
+
+  <h1>HELPTECH ANTUNES</h1>
+  <p class="subtitle">Assistência Técnica Especializada</p>
+
+  <section class="services">
+    <h2>ASSISTÊNCIA EM TECNOLOGIA</h2>
+    <ul class="services-list">
+      <li>💻 PCs & Notebooks (Windows / Linux)</li>
+      <li>📱 Celulares Android & iOS</li>
+      <li>📺 Smart TVs</li>
+      <li>⚙️ Formatação & Sistemas</li>
+      <li>🧼 Limpeza & Manutenção</li>
+      <li>🚀 Upgrade SSD / RAM</li>
+      <li>🔒 Backup & Segurança</li>
+      <li>🛡️ Remoção de Vírus</li>
+      <li>🏢 Suporte Residencial & Empresarial</li>
+    </ul>
+  </section>
+
+  <a class="whats" href="https://wa.me/5511957805217" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
+    <span>Fale Conosco pelo WhatsApp</span>
+  </a>
+
+  <section class="actions">
+    <div class="action" onclick="tel()">
+      <img src="https://cdn-icons-png.flaticon.com/512/724/724664.png">
+    </div>
+    <div class="action" onclick="mail()">
+      <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png">
+    </div>
+    <div class="action" onclick="map()">
+      <img src="https://cdn-icons-png.flaticon.com/512/684/684908.png">
+    </div>
+    <div class="action insta" onclick="insta()">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png">
+    </div>
+  </section>
+
+  <footer class="footer">
+    Avenida Luís Pereira dos Santos, 556 – Jundiaí/SP<br>
+    Tecnologia • Qualidade • Confiança • Agilidade • Segurança • Preço Justo
+  </footer>
+</div>
+
+<script>
+function tel(){
+  location.href = 'tel:+5511957805217';
+}
+function mail(){
+  location.href = 'mailto:antuneshelptech6@gmail.com';
+}
+function map(){
+  window.open(
+    'https://www.google.com/maps/search/?api=1&query=Avenida+Luís+Pereira+dos+Santos,+556+Jundiaí+SP',
+    '_blank'
+  );
+}
+function insta(){
+  window.open(
+    'https://instagram.com/helptech_antunes',
+    '_blank'
+  );
+}
+</script>
+
+</body>
+</html>
